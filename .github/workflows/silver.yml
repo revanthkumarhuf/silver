@@ -1,11 +1,12 @@
-
-name: 12-Hour Silver Alert
+name: 4-Hour Silver Alert
 
 on:
   schedule:
-    # Runs at 03:30 UTC (9:00 AM IST) and 15:30 UTC (9:00 PM IST)
-    - cron: '30 3,15 * * *'
-  workflow_dispatch: # Allows manual test run anytime
+    # 9:00 AM, 1:00 PM, 5:00 PM, 9:00 PM IST
+    - cron: '30 3,7,11,15 * * *'
+    # 11:50 PM IST (Final close watch)
+    - cron: '20 18 * * *'
+  workflow_dispatch:
 
 jobs:
   send-alert:
